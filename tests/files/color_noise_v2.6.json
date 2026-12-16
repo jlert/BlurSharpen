@@ -1,0 +1,70 @@
+{
+ "app": "Blur Sharpen 2.6",
+ "saved": "2026-12-11 12:48:01",
+ "steps": 530,
+ "width": 800,
+ "height": 800,
+ "recipe_name": "NoiseBlurMedianSharpen",
+ "recipe": [
+  {
+   "op": "add_noise",
+   "on": true,
+   "p": {
+    "amount": 30
+   }
+  },
+  {
+   "op": "gaussian_blur",
+   "on": true,
+   "p": {
+    "radius": 5
+   }
+  },
+  {
+   "op": "median",
+   "on": true,
+   "p": {
+    "radius": 10
+   }
+  },
+  {
+   "op": "unsharp_mask",
+   "on": true,
+   "p": {
+    "amount": 500,
+    "radius": 5,
+    "threshold": 0
+   }
+  }
+ ],
+ "steps_per_frame": 1,
+ "tileable": true,
+ "start": {
+  "from": "Color noise",
+  "color": true,
+  "size": 800,
+  "noise_number": 1,
+  "dot_radius": 3,
+  "photo": null
+ },
+ "guide": {
+  "channel": "Gray",
+  "black": 0.0,
+  "white": 255.0,
+  "gamma": 1.0,
+  "blur": 0.0,
+  "invert": false
+ },
+ "finish": {
+  "on": false,
+  "strength": 0.5,
+  "soften": 2.0
+ },
+ "shape": {
+  "shape": "None",
+  "circle_size": 0.9,
+  "mask": null
+ },
+ "bits16": false,
+ "image": "color_noise.png"
+}

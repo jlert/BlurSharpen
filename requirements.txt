@@ -1,0 +1,7 @@
+# What Blur Sharpen needs.  Install with: pip3 install -r requirements.txt
+# HEIC photos (from an iPhone) are read by PyQt6, so they need nothing more. That works only on a Mac.
+PyQt6>=6.8
+numpy>=1.26
+scipy>=1.13
+scikit-image>=0.22
+Pillow>=10.0

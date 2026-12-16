@@ -1,0 +1,73 @@
+{
+ "app": "Blur Sharpen 2.7",
+ "saved": "2026-12-11 14:41:12",
+ "steps": 120,
+ "width": 400,
+ "height": 400,
+ "recipe_name": "Relief",
+ "recipe": [
+  {
+   "op": "gaussian_blur",
+   "on": true,
+   "p": {
+    "radius": 9.6
+   }
+  },
+  {
+   "op": "unsharp_mask",
+   "on": true,
+   "p": {
+    "amount": 500,
+    "radius": 19.2,
+    "threshold": 0
+   }
+  },
+  {
+   "op": "emboss",
+   "on": true,
+   "p": {
+    "angle": -45,
+    "height": 3,
+    "amount": 200
+   }
+  },
+  {
+   "op": "twirl",
+   "on": true,
+   "p": {
+    "angle": 1.0
+   }
+  }
+ ],
+ "steps_per_frame": 1,
+ "tileable": false,
+ "start": {
+  "from": "Random noise",
+  "color": false,
+  "width": 400,
+  "height": 400,
+  "noise_number": 1,
+  "dot_radius": 3,
+  "photo": null
+ },
+ "guide": {
+  "channel": "Gray",
+  "black": 0.0,
+  "white": 255.0,
+  "gamma": 1.0,
+  "blur": 0.0,
+  "invert": false
+ },
+ "finish": {
+  "on": false,
+  "strength": 0.64,
+  "soften": 0.8
+ },
+ "shape": {
+  "shape": "None",
+  "circle_size": 0.9,
+  "mask": null
+ },
+ "bits16": false,
+ "image": "gray_noise_v2.7.png"
+}

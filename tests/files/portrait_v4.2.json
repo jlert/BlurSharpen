@@ -1,0 +1,130 @@
+{
+ "app": "Blur Sharpen 4.2",
+ "saved": "2026-12-15 21:25:21",
+ "frame": 249,
+ "steps": 1494,
+ "width": 1040,
+ "height": 1253,
+ "recipe_name": "Portrait",
+ "recipe": [
+  {
+   "op": "fill_black_through_photo",
+   "on": true,
+   "p": {
+    "opacity": 60.7
+   }
+  },
+  {
+   "op": "fill_white_through_photo",
+   "on": true,
+   "p": {
+    "opacity": 60.7
+   }
+  },
+  {
+   "op": "gaussian_blur",
+   "on": false,
+   "p": {
+    "radius": 2
+   }
+  },
+  {
+   "op": "gaussian_blur_by_guide",
+   "on": true,
+   "p": {
+    "radius": 2,
+    "small": 50,
+    "start": 20,
+    "full": 80
+   }
+  },
+  {
+   "op": "unsharp_mask",
+   "on": true,
+   "p": {
+    "amount": 500,
+    "radius": 4,
+    "threshold": 0
+   }
+  },
+  {
+   "op": "unsharp_mask_by_guide",
+   "on": false,
+   "p": {
+    "amount": 500,
+    "radius": 4,
+    "small": 50,
+    "start": 20,
+    "full": 80
+   }
+  },
+  {
+   "op": "gaussian_blur",
+   "on": false,
+   "p": {
+    "radius": 2
+   }
+  },
+  {
+   "op": "unsharp_mask",
+   "on": false,
+   "p": {
+    "amount": 500,
+    "radius": 4,
+    "threshold": 0
+   }
+  }
+ ],
+ "steps_per_frame": 6,
+ "step_size": 1.0,
+ "radius_scale": 1.2,
+ "tileable": true,
+ "start": {
+  "from": "Photo",
+  "color": true,
+  "width": 1040,
+  "height": 1253,
+  "noise_number": 1,
+  "dot_radius": 3,
+  "photo": "portrait.tif",
+  "dots": [
+   [
+    50.0,
+    50.0
+   ],
+   [
+    50.0,
+    50.0
+   ],
+   [
+    50.0,
+    50.0
+   ]
+  ]
+ },
+ "guide": {
+  "channel": "Gray",
+  "black": 82.0,
+  "white": 169.0,
+  "gamma": 1.0,
+  "blur": 0.0,
+  "invert": false
+ },
+ "finish": {
+  "on": true,
+  "strength": 0.84,
+  "soften": 1.0,
+  "plain_on": false,
+  "level": 0.37,
+  "plain_soften": 1.7
+ },
+ "shape": {
+  "shape": "None",
+  "circle_size": 0.9,
+  "shape_file": null,
+  "outside_black": false,
+  "mask": null
+ },
+ "bits16": false,
+ "image": "portrait.png"
+}
