@@ -4,7 +4,8 @@ some newspapers print.
 newspaper_settings(photo, color) is everything the look needs, as a settings dict like the ones the app
 saves. The values are from one of Joe Lertola's own portraits, except the guide's black and white
 points, which come from the photo's own tones, and Tileable, which is off so the pattern doesn't wrap
-around and leave marks at the edges.
+around and leave marks at the edges. His Radius scale of 1.2 is built into the two radii (2.4 and 4.8),
+so the look starts at Radius scale 1, like everything else in the app.
 """
 import numpy as np
 from PIL import Image
@@ -49,9 +50,9 @@ def newspaper_settings(photo, color=False):
         "recipe_name": NAME,
         "recipe": [make_step("fill_black_through_photo", opacity=60.7),
                    make_step("fill_white_through_photo", opacity=60.7),
-                   make_step("gaussian_blur_by_guide", radius=2, small=50, start=20, full=80),
-                   make_step("unsharp_mask", amount=500, radius=4, threshold=0)],
-        "steps_per_frame": 3, "step_size": 1.0, "radius_scale": 1.2, "tileable": False,
+                   make_step("gaussian_blur_by_guide", radius=2.4, small=50, start=20, full=80),
+                   make_step("unsharp_mask", amount=500, radius=4.8, threshold=0)],
+        "steps_per_frame": 3, "step_size": 1.0, "radius_scale": 1.0, "tileable": False,
         "start": {"from": "Photo", "color": color, "photo": str(photo), "width": LONG_SIDE, "height": LONG_SIDE},
         "guide": {"channel": "Gray", "black": black, "white": white, "gamma": 1.0, "blur": 0.0, "invert": False},
         "finish": {"on": True, "strength": 0.84, "soften": 1.0, "plain_on": False},

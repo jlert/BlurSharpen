@@ -16,8 +16,8 @@ HELP = {
         [("The photo", "A face works best if it fills about half of the picture or more, in good light, in front "
                        "of a plain background. Crop the photo first if the face is small. Pets and buildings "
                        "work too."),
-         ("Dot size", "Radius scale, in Recipe. 1.2 to start with. Lower gives finer dots and more detail, higher "
-                      "gives bolder ones. Try 0.8 to 2."),
+         ("Dot size", "Radius scale, in Recipe. 1 to start with. Lower gives finer dots and more detail, higher "
+                      "gives bolder ones. Try 0.7 to 1.7."),
          ("Lighter or darker", "Black point and White point, in Photo and guide. They are set from your photo's own "
                                "tones. Lower both for a lighter picture, raise both for a darker one. Closer "
                                "together gives more contrast."),

@@ -62,7 +62,7 @@ check("and stops by itself at 300 steps", run_out() and w.sim.steps == 300 and w
 check(f"the status bar says so: {status()}", "ready" in status() and "300" in status())
 s = w.collect_settings()
 check("starts from the photo, in black and white, at its own shape", s["start"]["from"] == "Photo" and not s["start"]["color"] and (s["width"], s["height"]) == (249, 300))
-check("guide points from the photo, Radius scale 1.2, Threshold by guide", (s["guide"]["black"], s["guide"]["white"]) == (b, wh) and s["radius_scale"] == 1.2 and s["finish"]["on"] and s["finish"]["strength"] == 0.84 and not s["finish"]["plain_on"])
+check("guide points from the photo, Radius scale 1, Threshold by guide", (s["guide"]["black"], s["guide"]["white"]) == (b, wh) and s["radius_scale"] == 1 and s["finish"]["on"] and s["finish"]["strength"] == 0.84 and not s["finish"]["plain_on"])
 a = w.sim.to_uint8()
 check("nearly all black or white, as ink is", np.mean((a > 40) & (a < 215)) < 0.25 and 0.1 < np.mean(a < 128) < 0.7)
 check("the same picture from its settings file without the window", np.array_equal(H.render(s).to_uint8(), a))
