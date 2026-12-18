@@ -24,7 +24,7 @@ pip3 install -r requirements.txt
 python3 blur_sharpen.py
 ```
 
-Press Run, and the pattern starts to grow. The "?" buttons and the Help menu explain the controls.
+Press Run, and the pattern starts to grow. The [user guide](docs/guide.md), also in the Help menu, explains each part of the app. The "?" buttons explain the controls.
 
 It is made and tested on a Mac (Apple silicon). It may run on Windows and Linux, but nobody has tried.
 
@@ -37,6 +37,7 @@ It is made and tested on a Mac (Apple silicon). It may run on Windows and Linux,
 
 - `blur_sharpen.py` starts the app.
 - `src/` is the code: `blur_sharpen_app.py` is the window, `engine.py` runs the recipe, `operations.py` has the steps, `presets.py` the built-in recipes. `headless.py` makes pictures from settings files without the window.
+- `docs/guide.md` is the user guide, with its pictures in `docs/guide/`. The app shows it in the Help menu.
 - `shapes/` and `assets/` are the shapes and the icon that come with the app.
 - `tests/` checks that it all works: `python3 tests/run_all.py`
 

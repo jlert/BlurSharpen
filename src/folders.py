@@ -14,6 +14,7 @@ from PyQt6.QtGui import QDesktopServices
 APP_DIR = Path(__file__).resolve().parent.parent
 BUILT_IN_SHAPES = APP_DIR / "shapes"
 ICON = APP_DIR / "assets" / "icon_1024.png"
+GUIDE = APP_DIR / "docs" / "guide.md"   # its pictures are beside it, in guide/
 
 
 def _standard(kind):

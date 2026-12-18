@@ -25,6 +25,7 @@ from PyQt6.QtWidgets import (
 from engine import ColorSim, Sim, finish_for, key_scale, load_gray, load_rgb, load_shape, open_image
 from folders import (BUILT_IN_SHAPES, ICON, PRESET_DIR, SAVE_DIR, SHAPES_DIR, USER_DIR, shape_files,
                      shape_name, show_folder)
+from guide import GuideWindow
 from help_text import HELP, HELP_WINDOW
 from history import PICTURE_BUDGET, History, describe
 from image_view import ImageView
@@ -358,6 +359,7 @@ class MainWindow(QMainWindow):
         m.aboutToShow.connect(self.update_view_menu)
 
         m = bar.addMenu("Help")
+        act(m, "User Guide", self.show_guide_window)
         act(m, "Blur Sharpen Help", self.show_help, "Ctrl+?")
         act(m, "About Blur Sharpen", self.show_about, role=Role.AboutRole)
 
@@ -374,6 +376,13 @@ class MainWindow(QMainWindow):
         self.timeline_act.setChecked(self.timeline_on)
         for k, a in self.section_acts.items():
             a.setChecked(self.panel.sections[k].is_open)
+
+    def show_guide_window(self):
+        if getattr(self, "guide_window", None) is None:
+            self.guide_window = GuideWindow(self)
+        self.guide_window.show()
+        self.guide_window.raise_()
+        self.guide_window.activateWindow()
 
     def show_help(self):
         if getattr(self, "help_window", None) is None:

@@ -192,6 +192,7 @@ menus = {a.text().strip("\u200b"): a.menu() for a in w.menuBar().actions()}
 check("File, Edit, View, Help", list(menus) == ["File", "Edit", "View", "Help"])
 entries = {k: [a.text() for a in m.actions() if a.text()] for k, m in menus.items()}
 check("File", entries["File"] == ["Newspaper Look, Black and White...", "Newspaper Look, Color...", "Load Settings...", "Load Photo...", "Recent Photos", "Save Image...", "Save Settings...", "Save Images as 16-bit PNG", "Export Animation...", "Show Presets and Shapes Folder", "Quit Blur Sharpen"])
+check("Help", entries["Help"] == ["User Guide", "Blur Sharpen Help", "About Blur Sharpen"])
 keys = [k.toString() for m in menus.values() for a in m.actions() for k in a.shortcuts()] + [s.key().toString() for s in w.findChildren(A.QShortcut)]
 check("no key is used twice", len(keys) == len(set(keys)))
 menus["View"].aboutToShow.emit()
