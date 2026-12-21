@@ -6,12 +6,14 @@ shapes are in a folder of yours, outside the app, so a new version of the app le
 To keep them somewhere else, set BLUR_SHARPEN_FOLDER before starting the app. The tests do.
 """
 import os
+import sys
 from pathlib import Path
 
 from PyQt6.QtCore import QStandardPaths, QUrl
 from PyQt6.QtGui import QDesktopServices
 
-APP_DIR = Path(__file__).resolve().parent.parent
+# The packaged app (made by packaging/build_mac.py) keeps its own files inside Blur Sharpen.app
+APP_DIR = Path(sys._MEIPASS) if getattr(sys, "frozen", False) else Path(__file__).resolve().parent.parent
 BUILT_IN_SHAPES = APP_DIR / "shapes"
 ICON = APP_DIR / "assets" / "icon_1024.png"
 GUIDE = APP_DIR / "docs" / "guide.md"   # its pictures are beside it, in guide/
