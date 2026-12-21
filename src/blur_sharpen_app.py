@@ -177,6 +177,8 @@ class SliderRow(QWidget):
 
 def typing_in(w):
     """True if w is a number box or text field holding something typed but not entered yet."""
+    if isinstance(w, QComboBox) and w.isEditable():   # the View box
+        w = w.lineEdit()
     if isinstance(w, QLineEdit) and isinstance(w.parentWidget(), QAbstractSpinBox):
         w = w.parentWidget()
     if isinstance(w, (QSpinBox, QDoubleSpinBox)):
@@ -280,8 +282,7 @@ class MainWindow(QMainWindow):
                         (Qt.Key.Key_Up, self.step_once),
                         (Qt.Key.Key_Left, lambda: self.go_to(0))):   # the other keys are in the menus
             QShortcut(QKeySequence(key), self, fn)
-        for field in self.findChildren(QAbstractSpinBox) + self.findChildren(QLineEdit):
-            field.installEventFilter(self)
+        QApplication.instance().installEventFilter(self)   # Cmd Z reaches Undo from every box (eventFilter)
 
         self.timer = QTimer(self)
         self.timer.timeout.connect(self.work)
@@ -397,10 +398,13 @@ class MainWindow(QMainWindow):
                           "<p>By Joe Lertola</p>")
 
     def eventFilter(self, obj, e):
-        """A number box would keep Cmd Z to itself. Unless something typed in it is not entered yet, let
-        the Edit menu have it, to undo the last change."""
+        """A box with text in it (a number box, the View box) would keep Cmd Z and Shift Cmd Z to itself.
+        Unless something typed in it is not entered yet, let the Edit menu have them, to undo the last
+        change. It watches every box in this window, also those made later, so none is missed: the focus
+        starts in the View box and stays there, as a click on a button or slider doesn't take it."""
         if (e.type() == QEvent.Type.ShortcutOverride and e.key() == Qt.Key.Key_Z
-                and e.modifiers() & Qt.KeyboardModifier.ControlModifier and not typing_in(obj)):
+                and e.modifiers() & Qt.KeyboardModifier.ControlModifier
+                and isinstance(obj, QWidget) and obj.window() is self and not typing_in(obj)):
             e.ignore()
             return True
         return super().eventFilter(obj, e)
@@ -1190,8 +1194,6 @@ class MainWindow(QMainWindow):
             self.editor.addRow(plabel, widgets[key])
         if "recipe" in self.panel.sections:
             self.panel.watch(self.panel.sections["recipe"])
-        for field in self.editor_box.findChildren(QAbstractSpinBox):
-            field.installEventFilter(self)
         self.make_room()
 
     def step_toggled(self, item):

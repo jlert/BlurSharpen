@@ -4,10 +4,10 @@ import os, sys, json, copy, time, traceback
 os.environ["QT_QPA_PLATFORM"] = "offscreen"
 from helpers import FILES, portrait
 import numpy as np
-from PyQt6.QtCore import QSettings, Qt
-from PyQt6.QtGui import QImage
+from PyQt6.QtCore import QEvent, QSettings, Qt
+from PyQt6.QtGui import QImage, QKeyEvent
 from PyQt6.QtTest import QTest
-from PyQt6.QtWidgets import QApplication, QLineEdit, QMessageBox
+from PyQt6.QtWidgets import QApplication, QLineEdit, QMessageBox, QWidget
 QMessageBox.information = staticmethod(lambda *a, **k: None)
 app = QApplication(sys.argv)
 import blur_sharpen_app as A, headless as H, history
@@ -108,6 +108,25 @@ cmd(Qt.Key.Key_Z, to=box); check("Cmd Z in a number box undoes the change", w.ra
 cmd(Qt.Key.Key_Z, shift=True, to=box); check("Shift Cmd Z does it again", w.rand_box.value() == 11)
 n = len(w.history.undo); box.selectAll(); QTest.keyClicks(box, "55"); typed = text.text(); cmd(Qt.Key.Key_Z, to=box)
 check("Cmd Z while typing undoes only the typing", w.rand_box.value() == 11 and len(w.history.undo) == n and typed == "55" and text.text() != "55")
+w.rand_box.setValue(3); done(); zoom = w.zoom_combo; zoom.setFocus(); pump()   # the focus starts in the View box
+cmd(Qt.Key.Key_Z, to=zoom); check("Cmd Z in the View box undoes the change", w.rand_box.value() == 11)
+cmd(Qt.Key.Key_Z, shift=True, to=zoom); check("Shift Cmd Z in the View box does it again", w.rand_box.value() == 3)
+n = len(w.history.undo); zoom.lineEdit().selectAll(); QTest.keyClicks(zoom.lineEdit(), "150"); cmd(Qt.Key.Key_Z, to=zoom)
+check("Cmd Z while typing in the View box undoes only the typing", w.rand_box.value() == 3 and len(w.history.undo) == n and zoom.currentText() != "150")
+zoom.lineEdit().returnPressed.emit(); pump()
+def keeps_cmd_z():
+    """Every box or control that can have the focus now, also any added later, must let Cmd Z and
+    Shift Cmd Z through to the Edit menu."""
+    keep = []
+    for wd in w.findChildren(QWidget):
+        if wd.isVisible() and wd.isEnabled() and wd.focusPolicy() != Qt.FocusPolicy.NoFocus and wd.focusProxy() is None:
+            for mods in (Qt.KeyboardModifier.ControlModifier, Qt.KeyboardModifier.ControlModifier | Qt.KeyboardModifier.ShiftModifier):
+                ev = QKeyEvent(QEvent.Type.ShortcutOverride, Qt.Key.Key_Z, mods); ev.ignore()
+                app.sendEvent(wd, ev)
+                if ev.isAccepted(): keep.append(type(wd).__name__)
+    return sorted(set(keep))
+for name in ("start", "shape", "recipe", "photo", "finish"): w.panel.open(name)
+pump(); check(f"no box or control keeps Cmd Z from the Edit menu {keeps_cmd_z()}", not keeps_cmd_z())
 w.view.canvas.setFocus()
 
 # ---- Copy Image ----
@@ -143,6 +162,7 @@ i = w.preset_combo.findText("BlurSharpen Small (3 / 6)"); w.preset_combo.setCurr
 w.set_boxes(100, 100); w.seed_combo.setCurrentText("Random noise"); w.reset(); steps(8); a = img(); w.commit(); w.history.clear()
 w.bar.on_box.setChecked(True); done()
 check("Timeline On", undo_name() == "Undo Timeline On" and w.timeline_act.isChecked() and w.export_act.isEnabled())
+check(f"with the timeline on too {keeps_cmd_z()}", not keeps_cmd_z())
 w.undo(); check("undone: free run, with its picture", not w.timeline_on and not w.bar.on_box.isChecked() and same(img(), a) and not w.export_act.isEnabled())
 w.redo(); check("redone", w.timeline_on and w.keys.keys() == {0} and w.frame == 0)
 w.bar.end_box.setValue(30); done(); check("End Frame", undo_name() == "Undo End Frame")
